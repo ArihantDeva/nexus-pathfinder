@@ -4,7 +4,7 @@ services:
       context: ./backend
     environment:
       AI_MODE: mock
-      CORS_ORIGINS: http://localhost:3000
+      CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
       SIMULATION_EVENT_DELAY_MS: 350
     ports:
       - "8000:8000"

@@ -72,7 +72,14 @@ export default function Home() {
   }
 
   if (!scenario) {
-    return <main className="flex min-h-screen items-center justify-center bg-slate-950 text-slate-100">Loading Nexus-SCM console...</main>;
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-slate-950 p-6 text-slate-100">
+        <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6 text-center shadow-2xl">
+          <p className="text-lg font-semibold">{error ? 'Unable to load Nexus-SCM scenario' : 'Loading Nexus-SCM console...'}</p>
+          {error ? <p className="mt-2 text-sm text-red-300">Backend request failed: {error}</p> : null}
+        </div>
+      </main>
+    );
   }
 
   const shipment = scenario.shipments[0];
