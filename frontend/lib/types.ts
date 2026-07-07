@@ -1,0 +1,101 @@
+export type Coordinate = { lat: number; lng: number };
+export type GeoFence = { center: Coordinate; radius_km: number; label: string };
+export type RouteLeg = { name: string; coordinates: Coordinate[] };
+export type RouteOption = {
+  route_id: string;
+  label: string;
+  legs: RouteLeg[];
+  eta_delta_hours: number;
+  cost_delta_usd: number;
+  status: 'baseline' | 'rejected' | 'approved';
+  rejection_reason?: string | null;
+};
+export type Shipment = {
+  shipment_id: string;
+  vessel: string;
+  cargo: string;
+  hs_code: string;
+  origin: string;
+  destination: string;
+  status: string;
+  downtime_penalty_per_day_usd: number;
+  idle_exposure_usd: number;
+  current_position: Coordinate;
+  original_route: RouteOption;
+  approved_route?: RouteOption | null;
+};
+export type Incident = {
+  event_id: string;
+  incident_type: string;
+  label: string;
+  severity: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
+  status: string;
+  geofence: GeoFence;
+  summary: string;
+};
+export type Supplier = {
+  supplier_id: string;
+  name: string;
+  location: string;
+  country: string;
+  status: string;
+  lead_time_hours: number;
+  cost_delta_usd: number;
+  risk: string;
+  reason: string;
+};
+export type ComplianceResult = { status: 'PASS' | 'FAIL' | 'WARN'; checks: string[]; summary: string };
+export type TokenRouteDecision = {
+  task_type: string;
+  score: number;
+  route_target: string;
+  model_label: string;
+  estimated_tokens: number;
+  avoided_tokens: number;
+  estimated_cost_usd: number;
+  reason: string;
+};
+export type AgentEvent = {
+  id: string;
+  run_id: string;
+  sequence: number;
+  timestamp: string;
+  agent: string;
+  event_type: string;
+  status: string;
+  message: string;
+  token_route?: TokenRouteDecision | null;
+};
+export type MitigationPlan = {
+  plan_id: string;
+  iteration: number;
+  selected_supplier: Supplier;
+  selected_route: RouteOption;
+  rejected_routes: RouteOption[];
+  candidate_suppliers: Supplier[];
+  compliance: ComplianceResult;
+  eta_impact_hours: number;
+  cost_impact_usd: number;
+  avoided_loss_usd: number;
+  recommendation: string;
+  approved: boolean;
+  warning?: string | null;
+};
+export type Scenario = {
+  scenario_id: string;
+  name: string;
+  shipments: Shipment[];
+  incident: Incident;
+  candidate_suppliers: Supplier[];
+  route_attempts: RouteOption[];
+};
+export type SimulationRun = {
+  run_id: string;
+  scenario_id: string;
+  status: string;
+  incident: Incident;
+  shipments: Shipment[];
+  events: AgentEvent[];
+  mitigation_plan?: MitigationPlan | null;
+};
+export type SimulationStartResponse = { run_id: string; status: string; message: string };
